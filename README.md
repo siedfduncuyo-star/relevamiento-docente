@@ -34,3 +34,10 @@ Por extensión es una propiedad de la asignación, independiente del cargo. Al m
 
 ## V5.11
 Logo a la izquierda del texto. La consulta sin sesión y la exportación PDF requieren habilitar lectura pública del documento relevamiento/base mediante las reglas de Firestore. La edición sigue restringida a la cuenta institucional verificada. IMPORTANTE: la regla de lectura pública expone el documento entero, incluyendo nombres, emails, dedicaciones, condiciones y cualquier nota u otro dato almacenado, incluso fuera de la interfaz. Publicar esas reglas solamente si la Facultad autoriza difundir toda la base. Si se conserva la regla privada anterior, la aplicación exige sesión para leer. No publicar el JSON privado en GitHub. Ver instrucciones y reglas en el archivo separado.
+
+## V5.12
+
+Al agregar integrantes, el selector muestra Apellido/s, Nombre/s y ordena alfabéticamente por apellido y luego nombre (orden español). Los campos de carga y los listados conservan Nombre/s antes de Apellido/s. Sin cambios en Firebase.
+
+## V5.13
+Modo consulta por defecto incluso con sesión iniciada. Editar (junto a Cerrar sesión) habilita controles; Finalizar edición los oculta. Situación laboral por asignación: Activa por defecto, En licencia con motivo opcional de hasta 160 caracteres. Las licencias se ordenan al final de cada equipo y se incluyen en informes y gráficos. El registro docente resume las situaciones de sus asignaciones. Los registros previos sin campo se interpretan como Activa, sin reimportar. No incluir motivos sensibles si la lectura pública está habilitada: Firestore expone el documento completo.
