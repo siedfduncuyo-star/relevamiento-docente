@@ -41,3 +41,9 @@ Al agregar integrantes, el selector muestra Apellido/s, Nombre/s y ordena alfab�
 
 ## V5.13
 Modo consulta por defecto incluso con sesión iniciada. Editar (junto a Cerrar sesión) habilita controles; Finalizar edición los oculta. Situación laboral por asignación: Activa por defecto, En licencia con motivo opcional de hasta 160 caracteres. Las licencias se ordenan al final de cada equipo y se incluyen en informes y gráficos. El registro docente resume las situaciones de sus asignaciones. Los registros previos sin campo se interpretan como Activa, sin reimportar. No incluir motivos sensibles si la lectura pública está habilitada: Firestore expone el documento completo.
+
+## V5.14
+Encabezado simplificado, acceso Ingresar sin mensajes rutinarios, cancelación de ventana de Google sin error técnico, pie eliminado. Poppins para títulos y Noto Sans para textos, tablas e informes impresos; fuentes web de Google con alternativas locales. Sin cambios en datos ni reglas Firebase.
+
+## V5.15
+El selector de integrantes comienza con + Agregar docente. Permite cargar una persona nueva y asignarla a la cátedra en una sola operación, incluso cuando el registro está vacío. Los docentes existentes conservan el orden por apellido.
