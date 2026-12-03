@@ -12,3 +12,10 @@ Descargar respaldo de Firebase antes de actualizar. Reemplazar archivos público
 
 ## V5.5
 Quitar elimina una asignación (si es compartida, solo el turno seleccionado). Eliminar en Docentes borra la persona y sus asignaciones previa confirmación. Los gráficos SVG se generan desde la base vigente e incluyen pendientes; se imprimen con el informe. No cambia la estructura de Firebase ni requiere nueva importación. Hacer respaldo antes de actualizar.
+
+## V5.6
+- Logo institucional incluido. Subir también `logo-fd.png`.
+- Confirmar/Reabrir desde la tabla; los cambios de identidad o título invalidan las confirmaciones de las asignaciones afectadas.
+- Los nombres históricos con coma conservan su formato interno para compatibilidad con las precargas; se muestran nombre de pila y apellido. Los campos nuevos se guardan al editar.
+- PDF seleccionable: total, años (todos o uno), cátedras (todas o una), completo. Los controles no se imprimen.
+- No modificar reglas Firebase ni reimportar la base. Descargar respaldo antes de actualizar. Comprobar en el sitio publicado el inicio/cierre de sesión, confirmación, edición, sincronización y vista previa de impresión.
