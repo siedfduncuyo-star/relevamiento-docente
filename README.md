@@ -9,3 +9,6 @@ V5.3: nueva categoría Por extensión al final del orden institucional, disponib
 
 ## V5.4
 Descargar respaldo de Firebase antes de actualizar. Reemplazar archivos públicos. Iniciar sesión y usar Precargar dedicación y condición con el JSON privado V5.4. Solo completa campos vacíos de asignaciones compatibles; no reemplaza base, cargos ni títulos. No publicar JSON privado.
+
+## V5.5
+Quitar elimina una asignación (si es compartida, solo el turno seleccionado). Eliminar en Docentes borra la persona y sus asignaciones previa confirmación. Los gráficos SVG se generan desde la base vigente e incluyen pendientes; se imprimen con el informe. No cambia la estructura de Firebase ni requiere nueva importación. Hacer respaldo antes de actualizar.
