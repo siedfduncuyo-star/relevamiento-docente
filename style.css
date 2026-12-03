@@ -22,3 +22,8 @@ button.danger{color:#a52d35;border-color:#e0b8ba}button.danger:hover{background:
 
 /* V5.8: identidad institucional y acciones según sesión */
 .mast .brand{flex-wrap:nowrap;gap:24px;min-width:0}.brand-text{flex:0 1 auto}.mast .institution-logo{width:220px;max-width:42%;height:auto}.top-actions{align-items:center;justify-content:flex-end}.private-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}@media(max-width:1100px){.mast{flex-wrap:wrap}.top-actions{justify-content:flex-start}}@media(max-width:600px){.mast .brand{width:100%;gap:12px}.mast .brand>div{min-width:0}.mast .institution-logo{width:140px;max-width:36%}.mast .eyebrow{font-size:9px;letter-spacing:.09em}.mast h1{font-size:21px}.mast .pale{font-size:11px}}
+
+.extension-note{font-size:.78em;font-weight:400;color:#526875;white-space:normal}
+
+/* V5.11: consulta sin edición */
+.readonly .edit-only,.readonly [data-action],.readonly #newTeacher{display:none!important}.consultation .cloud-gate{max-width:1316px;margin:12px auto 0;padding:12px 22px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}.consultation .cloud-gate h2{display:none}.consultation .cloud-gate p{margin:0;flex:1}.readonly .mini td:last-child{min-width:0}.mast .brand-text{flex:0 1 auto}

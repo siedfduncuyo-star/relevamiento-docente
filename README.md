@@ -25,3 +25,12 @@ Se retira el botón de precarga laboral. Para una base vacía usar Importar dato
 
 ## V5.8
 El texto institucional se ubica a la izquierda del logo. Importar datos y Copia de seguridad solo aparecen tras verificar el acceso a Firestore. Exportar informe PDF queda visible sin sesión, pero exige iniciar sesión para acceder a los datos protegidos. No se modifican las reglas ni la base.
+
+## V5.9
+Edición directa del integrante existente: Nombre/s, Apellido/s, Email y campos académicos. El selector docente se conserva únicamente al agregar integrantes. Se mantiene el identificador docente y la conexión Firebase.
+
+## V5.10
+Por extensión es una propiedad de la asignación, independiente del cargo. Al marcarla se sugiere la categoría de la materia I para la II si existe una coincidencia única del docente y turno y el cargo está vacío. Los registros antiguos con categoría Por extensión conservan esa marca y requieren seleccionar el cargo real. No se modifican automáticamente datos de Firestore. Los informes cuentan las extensiones como subconjunto de las asignaciones, no como cargos adicionales.
+
+## V5.11
+Logo a la izquierda del texto. La consulta sin sesión y la exportación PDF requieren habilitar lectura pública del documento relevamiento/base mediante las reglas de Firestore. La edición sigue restringida a la cuenta institucional verificada. IMPORTANTE: la regla de lectura pública expone el documento entero, incluyendo nombres, emails, dedicaciones, condiciones y cualquier nota u otro dato almacenado, incluso fuera de la interfaz. Publicar esas reglas solamente si la Facultad autoriza difundir toda la base. Si se conserva la regla privada anterior, la aplicación exige sesión para leer. No publicar el JSON privado en GitHub. Ver instrucciones y reglas en el archivo separado.
