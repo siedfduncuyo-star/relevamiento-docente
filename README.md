@@ -19,3 +19,9 @@ Quitar elimina una asignación (si es compartida, solo el turno seleccionado). E
 - Los nombres históricos con coma conservan su formato interno para compatibilidad con las precargas; se muestran nombre de pila y apellido. Los campos nuevos se guardan al editar.
 - PDF seleccionable: total, años (todos o uno), cátedras (todas o una), completo. Los controles no se imprimen.
 - No modificar reglas Firebase ni reimportar la base. Descargar respaldo antes de actualizar. Comprobar en el sitio publicado el inicio/cierre de sesión, confirmación, edición, sincronización y vista previa de impresión.
+
+## V5.7
+Se retira el botón de precarga laboral. Para una base vacía usar Importar datos con el JSON privado de precarga completa V5.6. Se conservan Respaldo JSON y Exportar informe PDF. No reimportar si ya hay datos vigentes.
+
+## V5.8
+El texto institucional se ubica a la izquierda del logo. Importar datos y Copia de seguridad solo aparecen tras verificar el acceso a Firestore. Exportar informe PDF queda visible sin sesión, pero exige iniciar sesión para acceder a los datos protegidos. No se modifican las reglas ni la base.
