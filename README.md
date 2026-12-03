@@ -4,3 +4,5 @@ Subir todos los archivos de este ZIP al repositorio GitHub Pages existente, reem
 V5.1: reemplazar TODOS los archivos del ZIP en la misma carpeta del repositorio. Se agrega invalidación de caché y diagnóstico de arranque.
 
 V5.2: edición del título académico desde cada integrante; el título se actualiza en todas sus cátedras. El turno se conserva al editar y se toma del bloque al agregar. No reimportar la base si ya está cargada en Firebase.
+
+V5.3: nueva categoría Por extensión al final del orden institucional, disponible en edición y en los informes generales y por año. No modifica asignaciones existentes.
