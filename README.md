@@ -6,3 +6,6 @@ V5.1: reemplazar TODOS los archivos del ZIP en la misma carpeta del repositorio.
 V5.2: edición del título académico desde cada integrante; el título se actualiza en todas sus cátedras. El turno se conserva al editar y se toma del bloque al agregar. No reimportar la base si ya está cargada en Firebase.
 
 V5.3: nueva categoría Por extensión al final del orden institucional, disponible en edición y en los informes generales y por año. No modifica asignaciones existentes.
+
+## V5.4
+Descargar respaldo de Firebase antes de actualizar. Reemplazar archivos públicos. Iniciar sesión y usar Precargar dedicación y condición con el JSON privado V5.4. Solo completa campos vacíos de asignaciones compatibles; no reemplaza base, cargos ni títulos. No publicar JSON privado.
