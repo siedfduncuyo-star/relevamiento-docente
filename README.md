@@ -57,3 +57,6 @@ Docentes pendientes muestra asignaciones con datos faltantes o dudas explícitas
 
 ## V5.18
 Al agregar un integrante, el selector inicia en + Agregar docente, con los campos de identidad vacíos. La selección de docentes existentes sigue disponible en orden alfabético por apellido.
+
+## V5.19
+Cargo Por extensión con porcentaje 0/25/50/75/100 por asignación. Dedicación y condición no corresponden en ese cargo; los cargos convencionales mantienen su selector anterior. Los porcentajes faltantes requieren revisión.
