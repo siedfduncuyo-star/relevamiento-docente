@@ -33,3 +33,8 @@ button.danger{color:#a52d35;border-color:#e0b8ba}button.danger:hover{background:
 
 /* V5.14: tipografía institucional y acceso compacto */
 body{font-family:"Noto Sans",Arial,sans-serif}h1,h2,h3,h4,.sectionlabel,.metric strong,.report-title h1{font-family:Poppins,"Noto Sans",Arial,sans-serif;font-weight:600}button,input,select,textarea{font-family:"Noto Sans",Arial,sans-serif}.cloud-gate,.consultation .cloud-gate{max-width:1316px;margin:12px auto 0;padding:10px 22px;display:flex;justify-content:flex-end;align-items:center;gap:12px;background:transparent;border:0;border-radius:0}.cloud-gate p,.consultation .cloud-gate p{margin:0;flex:1}.cloud-gate p:empty{display:none} @media print{body,#report,table,svg text{font-family:"Noto Sans",Arial,sans-serif}#report h1,#report h2,#report h3,#report h4{font-family:Poppins,"Noto Sans",Arial,sans-serif}}
+
+.missing-data{color:#b42318;font-weight:700;} .field-incomplete label{color:#b42318;} .field .missing-field{border:1.5px solid #c5362d!important;background:#fff4f3!important;color:#9d231b;} .field .missing-field:focus{outline:2px solid #e9aaa5;}
+@media print{#view-pendientes{display:none!important}}
+
+.review-panel{border:1px solid #c5ad68;border-radius:10px;padding:14px;margin:12px 0;grid-column:1/-1;}.review-panel legend{font-weight:600;color:#073d58;padding:0 6px;}.review-check{display:flex;align-items:center;gap:8px;font-weight:500;}.review-check input[type=checkbox]{width:17px;height:17px;accent-color:#07536e;margin:0;}.review-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;} .review-panel [hidden]{display:none!important;}

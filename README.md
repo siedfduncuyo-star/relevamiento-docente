@@ -47,3 +47,9 @@ Encabezado simplificado, acceso Ingresar sin mensajes rutinarios, cancelación d
 
 ## V5.15
 El selector de integrantes comienza con + Agregar docente. Permite cargar una persona nueva y asignarla a la cátedra en una sola operación, incluso cuando el registro está vacío. Los docentes existentes conservan el orden por apellido.
+
+### V5.16
+Campos faltantes en rojo, pestaña Docentes pendientes exclusivamente en modo edición, con todas las asignaciones pendientes y acceso directo a editar y confirmar. El correo y los nombres también son necesarios para confirmar. Se permite guardar registros incompletos. Motivo de licencia opcional.
+
+## V5.17
+Docentes pendientes muestra asignaciones con datos faltantes o dudas explícitas, no todas las asignaciones sin confirmar. En Editar integrante, A confirmar abre las casillas Nombre/s, Apellido/s, Email, Título, Cargo, Dedicación y Condición. Las dudas se guardan por asignación (cátedra y turno); una confirmación expresa y completa las resuelve. Identidad y título siguen siendo compartidos por docente. Los registros previos no se marcan automáticamente salvo que falten datos. No requiere migración ni cambio de reglas.
