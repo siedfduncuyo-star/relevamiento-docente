@@ -53,3 +53,7 @@ Campos faltantes en rojo, pestaña Docentes pendientes exclusivamente en modo ed
 
 ## V5.17
 Docentes pendientes muestra asignaciones con datos faltantes o dudas explícitas, no todas las asignaciones sin confirmar. En Editar integrante, A confirmar abre las casillas Nombre/s, Apellido/s, Email, Título, Cargo, Dedicación y Condición. Las dudas se guardan por asignación (cátedra y turno); una confirmación expresa y completa las resuelve. Identidad y título siguen siendo compartidos por docente. Los registros previos no se marcan automáticamente salvo que falten datos. No requiere migración ni cambio de reglas.
+
+
+## V5.18
+Al agregar un integrante, el selector inicia en + Agregar docente, con los campos de identidad vacíos. La selección de docentes existentes sigue disponible en orden alfabético por apellido.

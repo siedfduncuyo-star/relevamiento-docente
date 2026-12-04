@@ -18,7 +18,7 @@ function applyRemote(r){if(r.revision===revision&&ready)return;if($('#editor').o
 async function save(){if(!ready||saving)return;saving=true;const token=session;const expected=revision;const draft=structuredClone(db);$('#privateMain').inert=true;$('#privateActions').inert=true;status('Guardando en Firebase…');try{const next=await cloud.write(draft,expected);if(token!==session)return;revision=next;status('Cambios guardados · '+new Date().toLocaleString('es-AR'));render();}catch(e){if(token!==session)return;status('No se pudo guardar');alert('No se guardó el cambio: '+e.message);try{const r=await cloud.read();revision=-1;applyRemote(r);}catch(err){ready=false;readable=false;gate(true,'No se pudo recuperar la base. Volvé a iniciar sesión.');}}finally{if(token===session){saving=false;$('#privateMain').inert=false;$('#privateActions').inert=false;}}}
 async function connect(){
  try{
-  cloud=await import('./cloud.js?v=5.17');$('#loginBtn').disabled=false;
+  cloud=await import('./cloud.js?v=5.18');$('#loginBtn').disabled=false;
   $('#loginBtn').onclick=async()=>{const b=$('#loginBtn');b.disabled=true;$('#cloudMessage').textContent='';try{await cloud.login();}catch(e){const cancelled=['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code);$('#cloudMessage').textContent=cancelled?'':e.code==='auth/popup-blocked'?'Permití las ventanas emergentes para ingresar.':'No se pudo ingresar. Intentá nuevamente.';}finally{b.disabled=false;}};
   $('#logoutBtn').onclick=async()=>{if(saving)return;ready=false;readable=false;gate(true,'Cerrando sesión…');if($('#editor').open)$('#editor').close();if($('#pdfDialog').open)$('#pdfDialog').close();try{await cloud.logout();}catch(e){$('#cloudMessage').textContent='No se pudo cerrar sesión: '+e.message;$('#loginBtn').disabled=false;}};
   cloud.watchAuth(async u=>{
@@ -91,7 +91,7 @@ const collator=new Intl.Collator('es',{sensitivity:'base'});
 const choices=[...db.teachers].sort((a,b)=>{const [ag,af]=nameParts(a),[bg,bf]=nameParts(b);return collator.compare(af,bf)||collator.compare(ag,bg);}).map(d=>{const [given,family]=nameParts(d);return {value:d.id,text:[family,given].filter(Boolean).join(', ')+' · '+(d.email||'sin correo')};});
 const NEW_TEACHER='__new_teacher__';
 choices.unshift({value:NEW_TEACHER,text:'+ Agregar docente'});
-const selected=original?.teacherId||(choices[1]?.value||NEW_TEACHER);
+const selected=original?.teacherId||NEW_TEACHER;
 const titleOptions=[{value:'',text:'Pendiente de validar'},...Array.from(new Set([...TITLES,...db.teachers.map(d=>d.title).filter(Boolean)])).map(x=>({value:x,text:x}))];
 openEditor((original?'Editar':'Agregar')+' integrante · '+s.name,[
 ...(!original?[{id:'teacherId',label:'Docente',value:selected,options:choices}]:[]),
