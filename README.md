@@ -60,3 +60,9 @@ Al agregar un integrante, el selector inicia en + Agregar docente, con los campo
 
 ## V5.19
 Cargo Por extensión con porcentaje 0/25/50/75/100 por asignación. Dedicación y condición no corresponden en ese cargo; los cargos convencionales mantienen su selector anterior. Los porcentajes faltantes requieren revisión.
+
+## V5.20
+Contador de docentes únicos por bloque de turno en cada cátedra y en el detalle del informe PDF. Los docentes de ambos turnos cuentan una vez en cada turno; se incluyen las licencias y los bloques sin integrantes muestran 0. No cambia la base, la configuración de Firebase ni las operaciones de edición.
+
+## V5.21
+Se elimina el selector separado Por extensión Sí/No. La extensión nueva se selecciona en Cargo docente y requiere porcentaje. Se conservan las marcas históricas de extensión al editar sin cambiar el cargo. No se realiza migración de datos. Incluye contadores por turno V5.20.

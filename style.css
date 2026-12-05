@@ -40,3 +40,5 @@ body{font-family:"Noto Sans",Arial,sans-serif}h1,h2,h3,h4,.sectionlabel,.metric 
 .review-panel{border:1px solid #c5ad68;border-radius:10px;padding:14px;margin:12px 0;grid-column:1/-1;}.review-panel legend{font-weight:600;color:#073d58;padding:0 6px;}.review-check{display:flex;align-items:center;gap:8px;font-weight:500;}.review-check input[type=checkbox]{width:17px;height:17px;accent-color:#07536e;margin:0;}.review-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;} .review-panel [hidden]{display:none!important;}
 
 .field[hidden],.review-check[hidden]{display:none!important}
+
+.shift-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.shift-count{display:inline-block;background:#fff;border:1px solid #cbdbe3;border-radius:6px;padding:3px 9px;color:var(--blue);font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
