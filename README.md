@@ -66,3 +66,7 @@ Contador de docentes únicos por bloque de turno en cada cátedra y en el detall
 
 ## V5.21
 Se elimina el selector separado Por extensión Sí/No. La extensión nueva se selecciona en Cargo docente y requiere porcentaje. Se conservan las marcas históricas de extensión al editar sin cambiar el cargo. No se realiza migración de datos. Incluye contadores por turno V5.20.
+
+
+## V5.22
+En el formulario de agregar o editar integrante, Título académico aparece inmediatamente después de Email y antes de Cargo docente. Sin cambios de datos ni lógica de guardado.
