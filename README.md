@@ -95,8 +95,14 @@ Se ocultan importación y copia de seguridad en el encabezado; se conserva inter
 ### V5.27
 Selector Claro/Oscuro disponible sin iniciar sesión, también al abrir un enlace compartido al informe. Preferencia local del navegador, sin modificar Firebase. El PDF mantiene el diseño claro.
 
-### V5.28
+### V5.29
 - Cargos y títulos: cantidad y porcentaje en una línea, sin promedio por categoría.
 - Condición: Por extensión en lugar de No corresponde (solo en estadísticas).
 - Rótulos equivalentes para materias obligatorias y optativas en listados e informes.
 - Conserva selector claro/oscuro de V5.27. Sin cambios de datos ni Firebase.
+
+### V5.30
+- Dr. y Dra. se agrupan como Dr/a únicamente en estadísticas, comparación y nóminas estadísticas, sin modificar los títulos registrados. Conserva la alineación de V5.29.
+
+### V5.31
+Los enlaces #vista=informe muestran exclusivamente Informe general, con identificación Carrera de Abogacía · Plan 2017, sin edición ni navegación administrativa. Los permisos de Firestore siguen vigentes; si la lectura pública no está autorizada se requiere iniciar sesión.
