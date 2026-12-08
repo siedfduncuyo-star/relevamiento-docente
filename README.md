@@ -91,3 +91,12 @@ Orden jerárquico de extensiones en equipos y PDF: cargo de origen en materia pr
 
 ### V5.26
 Se ocultan importación y copia de seguridad en el encabezado; se conserva internamente el código anterior. Compartir informe pasa al encabezado junto a Exportar informe PDF. Se retira el botón de impresión redundante y el mensaje de versión sincronizada. Cargos y títulos en estadísticas totales (y sus desgloses obligatorias/optativas) muestran cantidad, porcentaje y promedio por equipo curricular por turno, incluidos equipos vacíos. Para títulos el porcentaje usa personas únicas y el promedio usa participaciones únicas por equipo. Turnos sin especificar no se imputan al promedio. No requiere migración ni modifica Firebase.
+
+### V5.27
+Selector Claro/Oscuro disponible sin iniciar sesión, también al abrir un enlace compartido al informe. Preferencia local del navegador, sin modificar Firebase. El PDF mantiene el diseño claro.
+
+### V5.28
+- Cargos y títulos: cantidad y porcentaje en una línea, sin promedio por categoría.
+- Condición: Por extensión en lugar de No corresponde (solo en estadísticas).
+- Rótulos equivalentes para materias obligatorias y optativas en listados e informes.
+- Conserva selector claro/oscuro de V5.27. Sin cambios de datos ni Firebase.
