@@ -88,3 +88,6 @@ Orden jerárquico de extensiones en equipos y PDF: cargo de origen en materia pr
 - Gama azul de oscuro (mayor frecuencia) a claro; gris para faltantes. Nóminas debajo de cada categoría, por apellido.
 - Registro único: Eliminar registro en modo edición, con confirmación del número de asignaciones afectadas.
 - Sin migración de datos ni cambios en Firebase.
+
+### V5.26
+Se ocultan importación y copia de seguridad en el encabezado; se conserva internamente el código anterior. Compartir informe pasa al encabezado junto a Exportar informe PDF. Se retira el botón de impresión redundante y el mensaje de versión sincronizada. Cargos y títulos en estadísticas totales (y sus desgloses obligatorias/optativas) muestran cantidad, porcentaje y promedio por equipo curricular por turno, incluidos equipos vacíos. Para títulos el porcentaje usa personas únicas y el promedio usa participaciones únicas por equipo. Turnos sin especificar no se imputan al promedio. No requiere migración ni modifica Firebase.
