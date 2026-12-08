@@ -18,7 +18,7 @@ function applyRemote(r){if(r.revision===revision&&ready)return;if($('#editor').o
 async function save(){if(!ready||saving)return;saving=true;const token=session;const expected=revision;const draft=structuredClone(db);$('#privateMain').inert=true;$('#privateActions').inert=true;status('Guardando en Firebase…');try{const next=await cloud.write(draft,expected);if(token!==session)return;revision=next;status('Cambios guardados · '+new Date().toLocaleString('es-AR'));render();}catch(e){if(token!==session)return;status('No se pudo guardar');alert('No se guardó el cambio: '+e.message);try{const r=await cloud.read();revision=-1;applyRemote(r);}catch(err){ready=false;readable=false;gate(true,'No se pudo recuperar la base. Volvé a iniciar sesión.');}}finally{if(token===session){saving=false;$('#privateMain').inert=false;$('#privateActions').inert=false;}}}
 async function connect(){
  try{
-  cloud=await import('./cloud.js?v=5.22');$('#loginBtn').disabled=false;
+  cloud=await import('./cloud.js?v=5.23');$('#loginBtn').disabled=false;
   $('#loginBtn').onclick=async()=>{const b=$('#loginBtn');b.disabled=true;$('#cloudMessage').textContent='';try{await cloud.login();}catch(e){const cancelled=['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code);$('#cloudMessage').textContent=cancelled?'':e.code==='auth/popup-blocked'?'Permití las ventanas emergentes para ingresar.':'No se pudo ingresar. Intentá nuevamente.';}finally{b.disabled=false;}};
   $('#logoutBtn').onclick=async()=>{if(saving)return;ready=false;readable=false;gate(true,'Cerrando sesión…');if($('#editor').open)$('#editor').close();if($('#pdfDialog').open)$('#pdfDialog').close();try{await cloud.logout();}catch(e){$('#cloudMessage').textContent='No se pudo cerrar sesión: '+e.message;$('#loginBtn').disabled=false;}};
   cloud.watchAuth(async u=>{
@@ -36,7 +36,16 @@ function teacher(id){return db.teachers.find(d=>d.id===id)}
 function subject(id){return CURRICULUM.find(s=>s.id===id)}
 function laborStatus(a){return a?.laborStatus==='En licencia'?'En licencia':'Activa';}
 function laborLabel(a){return laborStatus(a)+(laborStatus(a)==='En licencia'&&a.leaveReason?' · '+a.leaveReason:'');}
-function assignments(id){return db.assignments.filter(a=>a.subjectId===id).sort((a,b)=>Number(laborStatus(a)==='En licencia')-Number(laborStatus(b)==='En licencia') || (ROLES.indexOf(a.role)<0?99:ROLES.indexOf(a.role))-(ROLES.indexOf(b.role)<0?99:ROLES.indexOf(b.role)) || (teacher(a.teacherId)?.name||'').localeCompare(teacher(b.teacherId)?.name||''));}
+// El cargo de origen se consulta únicamente para ordenar; nunca se escribe en la base.
+function hierarchyRole(a){
+ if(!extensionOnly(a))return baseRole(a);
+ const previous=precedingRole(a,a.subjectId,a.teacherId);
+ if(previous)return previous;
+ const roles=[...new Set(db.assignments.filter(x=>x.teacherId===a.teacherId&&!isExtension(x)&&baseRole(x)).map(baseRole))];
+ return roles.length===1?roles[0]:'';
+}
+function hierarchyRank(a){const i=ROLES.indexOf(hierarchyRole(a));return i<0?99:i;}
+function assignments(id){return db.assignments.filter(a=>a.subjectId===id).sort((a,b)=>Number(laborStatus(a)==='En licencia')-Number(laborStatus(b)==='En licencia') || hierarchyRank(a)-hierarchyRank(b) || (teacher(a.teacherId)?.name||'').localeCompare(teacher(b.teacherId)?.name||''));}
 function counts(items){return [...new Set(items.map(a=>a.teacherId).filter(id=>teacher(id)))].length}
 function metrics(){const valid=db.assignments.filter(a=>teacher(a.teacherId)&&subject(a.subjectId));const missing=valid.filter(a=>pendingAssignment(a)).length;$('#dashboard').innerHTML=[[CURRICULUM.length,'Espacios curriculares'],[db.teachers.length,'Docentes registrados'],[valid.length,'Asignaciones a cátedras'],[missing,'Asignaciones pendientes de validación']].map(x=>`<div class="metric"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');}
 function isExtension(a){return a?.extension===true||a?.role==='Por extensión';}
@@ -48,7 +57,7 @@ function laborField(a,k){return extensionOnly(a)?'No corresponde':a[k]||'Pendien
 function roleLabel(a){if(extensionOnly(a))return 'Por extensión · '+(validPercent(a)?a.extensionPercent+'%':'Porcentaje pendiente');return (baseRole(a)||'Cargo sin verificar')+(isExtension(a)?' (por extensión)':'');}
 function roleHTML(a){if(extensionOnly(a))return 'Por extensión <small class="extension-note">'+(validPercent(a)?a.extensionPercent+'%':'<span class="missing-data">Porcentaje pendiente</span>')+'</small>';return escapeHTML(baseRole(a)||'Cargo sin verificar')+(isExtension(a)?' <small class="extension-note">(por extensión)</small>':'');}
 function precedingRole(a,subjectId,teacherId){const index=CURRICULUM.findIndex(s=>s.id===subjectId);if(index<1)return '';const current=CURRICULUM[index],prev=CURRICULUM[index-1];if(!/ II$/.test(current.name)||current.name.replace(/ II$/,' I')!==prev.name){const match=CURRICULUM.slice(0,index).find(s=>current.name.replace(/ II$/,' I')===s.name&&s.name!==current.name);if(!match)return '';return uniqueRole(match.id,teacherId,a);}return uniqueRole(prev.id,teacherId,a);}
-function uniqueRole(id,teacherId,a){const roles=[...new Set(db.assignments.filter(x=>x.subjectId===id&&x.teacherId===teacherId&&(!a?.shift||x.shift===a.shift||x.shift==='Ambos')&&baseRole(x)&&!extensionOnly(x)).map(baseRole))];return roles.length===1?roles[0]:'';}
+function uniqueRole(id,teacherId,a){const roles=[...new Set(db.assignments.filter(x=>x.subjectId===id&&x.teacherId===teacherId&&(!a?.shift||x.shift===a.shift||x.shift==='Ambos')&&baseRole(x)&&!isExtension(x)).map(baseRole))];return roles.length===1?roles[0]:'';}
 
 function properName(n){return n.trim().toLocaleLowerCase('es').replace(/(^|[\s,.'’\-])([\p{L}])/gu,(m,p,c)=>p+c.toLocaleUpperCase('es')).replace(/\b(De|Del|Las|Los|La|Y)\b/g,m=>m.toLowerCase());}
 function nameParts(d={}){if(d.givenName!==undefined&&d.familyName!==undefined)return [d.givenName,d.familyName];const n=d.name||'';if(n.includes(',')){const [family,...given]=n.split(',');return [given.join(',').trim(),family.trim()];}const bits=n.trim().split(/\s+/);return [bits.slice(0,-1).join(' '),bits.at(-1)||''];}

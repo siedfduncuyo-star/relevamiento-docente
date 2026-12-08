@@ -70,3 +70,7 @@ Se elimina el selector separado Por extensión Sí/No. La extensión nueva se se
 
 ## V5.22
 En el formulario de agregar o editar integrante, Título académico aparece inmediatamente después de Email y antes de Cargo docente. Sin cambios de datos ni lógica de guardado.
+
+
+## V5.23
+Orden jerárquico de extensiones en equipos y PDF: cargo de origen en materia precedente (si es inequívoco), o cargo convencional único del docente en la base. Si no se puede determinar, al final de los activos. Licencias al final como antes. Solo orden visual; sin modificación de datos ni estadísticas.
