@@ -74,3 +74,10 @@ En el formulario de agregar o editar integrante, Título académico aparece inme
 
 ## V5.23
 Orden jerárquico de extensiones en equipos y PDF: cargo de origen en materia precedente (si es inequívoco), o cargo convencional único del docente en la base. Si no se puede determinar, al final de los activos. Licencias al final como antes. Solo orden visual; sin modificación de datos ni estadísticas.
+
+## Versión 5.24
+- Informe web con pestañas: totales, años (comparación inicial y cinco años), detalle por cátedra.
+- Títulos ordenados por frecuencia descendente en los gráficos. Nóminas desplegables por categoría en estadísticas totales y por año (docentes únicos para títulos; asignaciones para los demás indicadores).
+- Compartir informe genera un enlace a la vista actual; no cambia permisos ni publica una copia de los datos. El destinatario necesita acceso según las reglas existentes de Firebase.
+- El PDF conserva la selección de alcance, incluye comparación cuando se solicitan todos los años y omite las nóminas desplegables (el detalle por cátedra sigue disponible).
+- Sin cambios en almacenamiento, reglas, formularios o datos existentes.
