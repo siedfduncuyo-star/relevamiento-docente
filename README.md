@@ -81,3 +81,10 @@ Orden jerárquico de extensiones en equipos y PDF: cargo de origen en materia pr
 - Compartir informe genera un enlace a la vista actual; no cambia permisos ni publica una copia de los datos. El destinatario necesita acceso según las reglas existentes de Firebase.
 - El PDF conserva la selección de alcance, incluye comparación cuando se solicitan todos los años y omite las nóminas desplegables (el detalle por cátedra sigue disponible).
 - Sin cambios en almacenamiento, reglas, formularios o datos existentes.
+
+## 5.25
+- Estadísticas exclusivamente de docentes asignados a espacios válidos. Los registros sin cátedra se conservan en Docentes.
+- Optativas separadas en comparación, pestaña propia, totales y detalle anual. Los totales globales incluyen ambas clases sin duplicar personas.
+- Gama azul de oscuro (mayor frecuencia) a claro; gris para faltantes. Nóminas debajo de cada categoría, por apellido.
+- Registro único: Eliminar registro en modo edición, con confirmación del número de asignaciones afectadas.
+- Sin migración de datos ni cambios en Firebase.
