@@ -455,17 +455,10 @@ const CURRICULUM = [
     "hours": 42
   },
   {
-    "id": "m66",
-    "year": 4,
-    "optional": true,
-    "name": "Derecho Procesal",
-    "hours": 42
-  },
-  {
     "id": "m67",
     "year": 4,
     "optional": true,
-    "name": "Constitucional",
+    "name": "Derecho Procesal Constitucional",
     "hours": 42
   },
   {

@@ -119,3 +119,6 @@ Orden numérico real de las columnas de tablas, incluidos promedios decimales; o
 
 ## V5.35
 Ordenamiento descendente, ascendente y original en cargos, títulos, dedicación, condición y situación laboral, en todos los ámbitos del informe. En las tortas se ordena la leyenda sin cambiar los segmentos ni sus colores. No modifica datos.
+
+## V5.36
+Corrección de catálogo: m67 conserva su ID y pasa a Derecho Procesal Constitucional. Se retira m66 (Derecho Procesal). No se modifica Firestore. Si existen asignaciones m66, se conservan en la base y se identifican en Auditoría para revisión; se excluyen de estadísticas y recuentos vigentes.
