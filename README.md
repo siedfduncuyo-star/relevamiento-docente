@@ -113,3 +113,9 @@ Gráficos de barras compactos. Encabezados ordenables en las tablas (excepto Acc
 
 ### V5.33
 En las estadisticas de dedicacion, Por extension sustituye a No corresponde. Incluye comparacion entre anios e informes PDF. No cambia los datos almacenados.
+
+### V5.34
+Orden numérico real de las columnas de tablas, incluidos promedios decimales; orden ascendente, descendente y original en gráficos de comparación anual. Sin cambios en datos ni Firebase.
+
+## V5.35
+Ordenamiento descendente, ascendente y original en cargos, títulos, dedicación, condición y situación laboral, en todos los ámbitos del informe. En las tortas se ordena la leyenda sin cambiar los segmentos ni sus colores. No modifica datos.
