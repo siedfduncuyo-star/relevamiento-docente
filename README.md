@@ -109,3 +109,7 @@ Los enlaces #vista=informe muestran exclusivamente Informe general, con identifi
 
 ### V5.32
 Gráficos de barras compactos. Encabezados ordenables en las tablas (excepto Acciones), orden por apellido para docentes y jerarquía para cargos. El ordenamiento es visual y no modifica Firestore.
+
+
+### V5.33
+En las estadisticas de dedicacion, Por extension sustituye a No corresponde. Incluye comparacion entre anios e informes PDF. No cambia los datos almacenados.
