@@ -106,3 +106,6 @@ Selector Claro/Oscuro disponible sin iniciar sesión, también al abrir un enlac
 
 ### V5.31
 Los enlaces #vista=informe muestran exclusivamente Informe general, con identificación Carrera de Abogacía · Plan 2017, sin edición ni navegación administrativa. Los permisos de Firestore siguen vigentes; si la lectura pública no está autorizada se requiere iniciar sesión.
+
+### V5.32
+Gráficos de barras compactos. Encabezados ordenables en las tablas (excepto Acciones), orden por apellido para docentes y jerarquía para cargos. El ordenamiento es visual y no modifica Firestore.
